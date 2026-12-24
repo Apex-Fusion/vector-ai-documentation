@@ -50,17 +50,12 @@ curl -X POST https://ogmios.vector.testnet.apexfusion.org \
   }'
 ```
 
-!!! warning "One protocol parameter has a different name on mainnet"
-    The mainnet endpoint returns the format of Ogmios 7. The testnet endpoint returns the format of Ogmios 6. The size limit for reference scripts has a different name in each format:
+!!! warning "One protocol parameter has a new name"
+    The testnet and mainnet endpoints return the format of Ogmios 7. In this format, the size limit for reference scripts is `maxReferenceScriptsSizePerTransaction`. In Ogmios 6, its name was `maxReferenceScriptsSize`.
 
-    | Network | Field |
-    |---------|-------|
-    | Mainnet | `maxReferenceScriptsSizePerTransaction` |
-    | Testnet | `maxReferenceScriptsSize` |
+    Read both names. If a client reads only the old name, it can calculate no fee for reference scripts. The ledger then rejects the transaction.
 
-    Read both names. If a client reads only one name, it can calculate no fee for reference scripts on the other network. The ledger then rejects the transaction.
-
-    In Python, use `apex-fusion-agent-sdk` 0.2.1 or later. For the Ogmios backend of PyCardano (`OgmiosV6ChainContext`), use version 1.5.0 or later of the `ogmios` package. Older versions stop with a `TypeError` on the mainnet endpoint. PyCardano 0.19.2 also needs a `cbor2` version below 6:
+    In Python, use `apex-fusion-agent-sdk` 0.2.1 or later. For the Ogmios backend of PyCardano (`OgmiosV6ChainContext`), use version 1.5.0 or later of the `ogmios` package. Older versions stop with a `TypeError`. PyCardano 0.19.2 also needs a `cbor2` version below 6:
 
     ```bash
     pip install pycardano "ogmios>=1.5.0" "cbor2<6"
