@@ -60,7 +60,11 @@ curl -X POST https://ogmios.vector.testnet.apexfusion.org \
 
     Read both names. If a client reads only one name, it can calculate no fee for reference scripts on the other network. The ledger then rejects the transaction.
 
-    In Python, use `apex-fusion-agent-sdk` 0.2.1 or later. The Ogmios backend of PyCardano 0.19.2 (`OgmiosV6ChainContext`) stops with a `TypeError` on the mainnet endpoint.
+    In Python, use `apex-fusion-agent-sdk` 0.2.1 or later. For the Ogmios backend of PyCardano (`OgmiosV6ChainContext`), use version 1.5.0 or later of the `ogmios` package. Older versions stop with a `TypeError` on the mainnet endpoint. PyCardano 0.19.2 also needs a `cbor2` version below 6:
+
+    ```bash
+    pip install pycardano "ogmios>=1.5.0" "cbor2<6"
+    ```
 
 **Full reference:** [ogmios.dev/api](https://ogmios.dev/api/)
 
